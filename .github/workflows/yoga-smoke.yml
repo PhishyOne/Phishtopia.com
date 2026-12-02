@@ -1,11 +1,5 @@
 name: Yoga Windows offline smoke
 on:
-  push:
-    branches: [yoga-offline-release-v02]
-    paths:
-      - '.github/workflows/yoga-smoke.yml'
-      - 'tools/yoga/smoke.py'
-      - 'tools/yoga/runtime-lock.json'
   workflow_dispatch:
 permissions:
   contents: read

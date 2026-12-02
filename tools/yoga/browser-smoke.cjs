@@ -17,7 +17,7 @@ const server = spawn(path.join(root, 'runtime', 'yoga-server.exe'), [
    await new Promise(r=>setTimeout(r,500));
   }
   browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
-  const context=await browser.newContext();
+  const context=await browser.newContext({serviceWorkers:'block'});
   const page=await context.newPage();
   const blocked=[];const errors=[];
   await context.route('**/*',route=>{
