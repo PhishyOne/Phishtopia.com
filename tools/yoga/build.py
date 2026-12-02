@@ -76,7 +76,7 @@ def main():
     inputs = [download(a, args.cache) for a in ASSETS]
     stage.mkdir(parents=True)
     extract(args.runtime, stage / 'runtime')
-    if not (stage / 'runtime' / 'llama-server.exe').is_file():
+    if not (stage / 'runtime' / 'yoga-server.exe').is_file():
         raise ValueError('Missing static llama-server.exe')
     (stage / 'models').mkdir()
     shutil.copyfile(inputs[0], stage / 'models' / MODEL)
@@ -91,7 +91,7 @@ def main():
     shutil.copyfile(inputs[2], stage / 'Qwen-LICENSE.txt')
     rel = str(indices[0].relative_to(stage)).replace('/', '\\')
     (stage / 'C++ Reference.cmd').write_bytes(('@echo off\r\nstart "" "%~dp0' + rel + '"\r\n').encode('ascii'))
-    provenance = {'version': '0.2', 'model_revision': REV, 'runtime': lock,
+    provenance = {'version': '0.3', 'model_revision': REV, 'runtime': lock,
                   'inputs': [{'name': a[0], 'url': a[1], 'sha256': a[2]} for a in ASSETS]}
     (stage / 'BUILD.json').write_text(json.dumps(provenance, indent=2) + '\n', encoding='utf-8')
     manifest = ''.join(f'{sha(p)}  {p.relative_to(stage).as_posix()}\n' for p in sorted(stage.rglob('*')) if p.is_file())
