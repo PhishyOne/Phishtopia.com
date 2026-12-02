@@ -1,0 +1,26 @@
+Yoga assembly scripts: part of Phishtopia.com (GPL-3.0-or-later).
+Each bundled third-party component retains its own license.
+
+Qwen2.5-Coder-1.5B-Instruct-GGUF: Qwen, Apache License 2.0.
+https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF
+Complete license: Qwen-LICENSE.txt.
+
+llama.cpp b12864: ggml-org and contributors, MIT.
+https://github.com/ggml-org/llama.cpp/tree/b12864
+llama.cpp and vendored component license texts are in runtime/notices.
+The portable server is compiled with MinGW-w64 and GCC static libraries.
+GCC runtime libraries use GPLv3 with the GCC Runtime Library Exception;
+MinGW-w64 and its bundled components have the notices copied into runtime/notices.
+No Microsoft Visual C++ redistributable DLLs are included.
+
+cppreference HTML book snapshot 2025-02-09:
+https://github.com/PeterFeicht/cppreference-doc/releases/tag/v20250209
+https://en.cppreference.com/w/Cppreference:Copyright
+cppreference.com text is licensed under Creative Commons Attribution-ShareAlike
+3.0 Unported and GNU Free Documentation License 1.2, subject to upstream notices.
+Original pages, attribution and license links are preserved unmodified. This is
+a redistribution of an offline snapshot, not a claim of ownership or endorsement.
+The snapshot SHA-256 was measured during assembly; upstream does not publish a
+separate digest for that archive. Model hashes are from the upstream LFS metadata.
+
+All model and runtime binaries are intended for permitted local programming use.
