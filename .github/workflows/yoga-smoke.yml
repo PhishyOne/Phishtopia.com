@@ -1,0 +1,57 @@
+name: Yoga Windows offline smoke
+on:
+  push:
+    branches: [yoga-offline-release-v02]
+    paths:
+      - '.github/workflows/yoga-smoke.yml'
+      - 'tools/yoga/smoke.py'
+      - 'tools/yoga/runtime-lock.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-offline:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify complete release
+        shell: pwsh
+        run: |
+          curl.exe --fail --location --retry 3 --output Yoga.zip https://phishtopia-yoga-downloads.phishy0914.workers.dev/yoga/Yoga-v0.2.zip
+          if ($LASTEXITCODE) { throw 'Download failed' }
+          $hash = (Get-FileHash -LiteralPath Yoga.zip -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne '03f28202862f57ade277926e3b2204f34937f4d3c0bcd3b5d81b53b934ae3e45') { throw 'Release SHA256 mismatch' }
+          Expand-Archive -LiteralPath Yoga.zip -DestinationPath package
+      - name: Block runtime outbound connections and test Windows executable
+        shell: pwsh
+        run: |
+          $server = (Resolve-Path 'package/Yoga/runtime/llama-server.exe').Path
+          Set-NetFirewallProfile -Profile Domain,Private,Public -Enabled True
+          $rule = New-NetFirewallRule -DisplayName 'Yoga offline smoke' -Direction Outbound -Program $server -Action Block
+          if ($rule.Enabled -ne 'True') { throw 'Outbound firewall rule is not enabled' }
+          if ((Get-Service MpsSvc).Status -ne 'Running') { throw 'Windows firewall service is not running' }
+          python tools/yoga/smoke.py package/Yoga --report windows-offline-smoke.json
+          if ($LASTEXITCODE) { throw 'Windows smoke test failed' }
+      - name: Test browser chat and local reference with external requests blocked
+        shell: pwsh
+        run: |
+          $browserTools = Join-Path $env:RUNNER_TEMP 'yoga-browser-test'
+          npm install --prefix $browserTools --no-package-lock playwright
+          if ($LASTEXITCODE) { throw 'Browser test dependency setup failed' }
+          $env:NODE_PATH = Join-Path $browserTools 'node_modules'
+          $env:CHROME_PATH = Join-Path $env:ProgramFiles 'Google/Chrome/Application/chrome.exe'
+          if (!(Test-Path $env:CHROME_PATH)) { throw 'Runner Chrome executable is missing' }
+          node tools/yoga/browser-smoke.cjs package/Yoga
+          if ($LASTEXITCODE) { throw 'Browser smoke test failed' }
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yoga-windows-offline-evidence
+          path: |
+            windows-offline-smoke.json
+            yoga-server-test.log
+            browser-smoke.json
+            yoga-browser-smoke.png
+          retention-days: 14

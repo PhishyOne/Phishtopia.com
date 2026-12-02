@@ -1,0 +1,9 @@
+{
+  "file": "Yoga_Runtime_b12864_Static_x64.zip",
+  "sha256": "2402106bef0e4bda36e4a5bbe244a755a72fc0ff88fdd34b62545d2e7e26f181",
+  "bytes": 10510255,
+  "llama_commit": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
+  "llama_tag": "b12864",
+  "build": "MinGW-w64 GCC 14.2, static C/C++ runtime, generic x64 CPU, OpenMP/OpenSSL disabled, upstream embedded UI",
+  "source": "https://github.com/ggml-org/llama.cpp/tree/b12864"
+}
