@@ -1,6 +1,6 @@
-const VERSION = '0.4';
-const SHA256 = '4988eb6ce011276fecdc8fa1fb3f544ce75dc7611677717a415f0ea7a4099e48';
-const ARCHIVE = 'yoga-v0.4/Yoga.zip';
+const VERSION = '0.5';
+const SHA256 = 'cac582399cc9d20e3acb068adea910c842008832e769e6797dc7047a8bd5b1d1';
+const ARCHIVE = 'yoga-v0.5/Yoga.zip';
 
 export function selectRange(header, size) {
   const m = /^bytes=(\d*)-(\d*)$/.exec(header || '');
@@ -24,15 +24,15 @@ export default {
     const url = new URL(request.url);
     if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
     if (url.pathname === '/yoga' || url.pathname === '/yoga/') {
-      return new Response(null, { status: 302, headers: { Location: '/yoga/Yoga-v0.4.zip', 'Cache-Control': 'no-store' } });
+      return new Response(null, { status: 302, headers: { Location: '/yoga/Yoga-v0.5.zip', 'Cache-Control': 'no-store' } });
     }
     if (url.pathname === '/yoga/Yoga.zip.sha256') {
       return new Response(request.method === 'HEAD' ? null : SHA256 + '  Yoga.zip\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     }
     if (url.pathname === '/yoga/release.json') {
-      return Response.json({ name: 'Yoga', version: VERSION, platform: 'Windows x64', bytes: 1194054599, sha256: SHA256, download: '/yoga/Yoga-v0.4.zip' });
+      return Response.json({ name: 'Yoga', version: VERSION, platform: 'Windows x64', bytes: 1194054742, sha256: SHA256, download: '/yoga/Yoga-v0.5.zip' });
     }
-    if (url.pathname !== '/yoga/Yoga-v0.4.zip') return new Response('Not found', { status: 404 });
+    if (url.pathname !== '/yoga/Yoga-v0.5.zip') return new Response('Not found', { status: 404 });
     const meta = await env.FILES.head(ARCHIVE);
     if (!meta) return new Response('Release not ready', { status: 503, headers: { 'Retry-After': '60', 'Cache-Control': 'no-store' } });
     const headers = new Headers({

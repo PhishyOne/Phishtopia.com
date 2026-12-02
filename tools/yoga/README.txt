@@ -1,4 +1,4 @@
-YOGA 0.4 - OFFLINE C++ ASSISTANT FOR WINDOWS X64
+YOGA 0.5 - OFFLINE C++ ASSISTANT FOR WINDOWS X64
 
 Extract the entire Yoga.zip to a writable folder on the Windows PC.
 Allow about 3 GB free space for both ZIP and extracted files. An SSD is faster than a USB drive.

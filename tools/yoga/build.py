@@ -81,6 +81,14 @@ def sanitize_reference(folder):
             if not count:
                 raise ValueError('Reference HTML has no head: ' + str(path))
         path.write_text(text, encoding='utf-8')
+    # The upstream offline book omits the live wiki/jQuery dependency loaders.
+    # Its optional helper files must not assume those website libraries exist.
+    for name, dependency in [('skin_scripts.js', 'mw'), ('site_scripts.js', 'jQuery')]:
+        for path in pathlib.Path(folder).rglob(name):
+            text = path.read_text(encoding='utf-8')
+            marker = '/* Yoga offline dependency guard */'
+            if marker not in text:
+                path.write_text(marker + '\nif (window.' + dependency + ') {\n' + text + '\n}\n', encoding='utf-8')
     return removed
 
 
@@ -117,7 +125,7 @@ def main():
     shutil.copyfile(inputs[2], stage / 'Qwen-LICENSE.txt')
     rel = str(indices[0].relative_to(stage)).replace('/', '\\')
     (stage / 'C++ Reference.cmd').write_bytes(('@echo off\r\nstart "" "%~dp0' + rel + '"\r\n').encode('ascii'))
-    provenance = {'version': '0.4', 'model_revision': REV, 'runtime': lock,
+    provenance = {'version': '0.5', 'model_revision': REV, 'runtime': lock,
                   'removed_reference_tracking_scripts': removed_tracking_scripts,
                   'inputs': [{'name': a[0], 'url': a[1], 'sha256': a[2]} for a in ASSETS]}
     (stage / 'BUILD.json').write_text(json.dumps(provenance, indent=2) + '\n', encoding='utf-8')

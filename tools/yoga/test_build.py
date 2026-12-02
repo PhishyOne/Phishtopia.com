@@ -13,6 +13,8 @@ class ArchiveSafety(unittest.TestCase):
     def test_reference_removes_tracking_and_keeps_local_code(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = pathlib.Path(tmp) / 'index.html'
+            helper = pathlib.Path(tmp) / 'skin_scripts.js'
+            helper.write_text('mw.loader.state({});')
             p.write_text('<html><head><script src="https://www.googletagmanager.com/a.js"></script><script>window.dataLayer=[];gtag("config","test");</script><script src="../common/local.js"></script></head><body>C++ reference</body></html>')
             self.assertEqual(builder.sanitize_reference(tmp), 2)
             result = p.read_text()
@@ -20,6 +22,7 @@ class ArchiveSafety(unittest.TestCase):
             self.assertIn('../common/local.js', result)
             self.assertIn("connect-src 'none'", result)
             self.assertIn('C++ reference', result)
+            self.assertIn('if (window.mw)', helper.read_text())
             builder.sanitize_reference(tmp)
             self.assertEqual(p.read_text(), result)
 
