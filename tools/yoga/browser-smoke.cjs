@@ -36,9 +36,12 @@ const server = spawn(path.join(root, 'runtime', 'yoga-server.exe'), [
   await page.screenshot({path:'yoga-browser-smoke.png',fullPage:true});
   const text=await page.locator('body').innerText();
   const reference = await context.newPage();
+  reference.on('pageerror',e=>errors.push(e.message));
   await reference.goto(pathToFileURL(path.join(root,'reference','reference','en','index.html')).href);
   const referenceText = await reference.locator('body').innerText();
   if(!referenceText.includes('C++'))throw new Error('Offline reference did not render');
+  await reference.screenshot({path:'yoga-reference-smoke.png',fullPage:true});
+  if(blocked.length)throw new Error('Package attempted external requests: '+blocked.join(', '));
   const report={status:'passed',title:await page.title(),blockedExternalRequests:blocked,pageErrors:errors,body:text.slice(-4000)};
   fs.writeFileSync('browser-smoke.json',JSON.stringify(report,null,2));
   console.log(JSON.stringify(report));

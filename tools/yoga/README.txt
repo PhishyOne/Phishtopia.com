@@ -1,4 +1,4 @@
-YOGA 0.3 - OFFLINE C++ ASSISTANT FOR WINDOWS X64
+YOGA 0.4 - OFFLINE C++ ASSISTANT FOR WINDOWS X64
 
 Extract the entire Yoga.zip to a writable folder on the Windows PC.
 Allow about 3 GB free space for both ZIP and extracted files. An SSD is faster than a USB drive.
@@ -43,3 +43,5 @@ beside the download, and BUILD.json records exact upstream sources.
 
 Licenses and source: THIRD-PARTY-NOTICES.txt, Qwen-LICENSE.txt and runtime/notices.
 The cppreference pages retain their original attribution and licensing footers.
+
+The reference snapshot has analytics scripts removed and a local-only Content Security Policy.

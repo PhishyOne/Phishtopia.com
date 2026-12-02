@@ -1,6 +1,11 @@
 name: Yoga Windows offline smoke
 on:
   workflow_dispatch:
+    inputs:
+      browser_only:
+        description: 'Reuse verified runtime results for a documentation-only ZIP update'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -12,11 +17,12 @@ jobs:
       - name: Download and verify complete release
         shell: pwsh
         run: |
-          curl.exe --fail --location --retry 3 --output Yoga.zip https://phishtopia-yoga-downloads.phishy0914.workers.dev/yoga/Yoga-v0.3.zip
+          curl.exe --fail --location --retry 3 --output Yoga.zip https://phishtopia-yoga-downloads.phishy0914.workers.dev/yoga/Yoga-v0.4.zip
           if ($LASTEXITCODE) { throw 'Download failed' }
           $hash = (Get-FileHash -LiteralPath Yoga.zip -Algorithm SHA256).Hash.ToLower()
-          if ($hash -ne '8c13e918824f24597506532e1a023542351c2b28ab17eb5807691f48f8e35847') { throw 'Release SHA256 mismatch' }
+          if ($hash -ne '4988eb6ce011276fecdc8fa1fb3f544ce75dc7611677717a415f0ea7a4099e48') { throw 'Release SHA256 mismatch' }
           Expand-Archive -LiteralPath Yoga.zip -DestinationPath package
+          & ./package/Yoga/'Verify files.ps1'
       - name: Block runtime outbound connections and test Windows executable
         shell: pwsh
         run: |
@@ -26,10 +32,12 @@ jobs:
             if ($rule.Enabled -ne 'True') { throw 'Outbound firewall rule is not enabled' }
           }
           if ((Get-Service MpsSvc).Status -ne 'Running') { throw 'Windows firewall service is not running' }
-          python tools/yoga/smoke.py package/Yoga --report windows-offline-smoke.json
-          if ($LASTEXITCODE) { throw 'Windows smoke test failed' }
-          python tools/yoga/smoke.py package/Yoga --server package/Yoga/runtime/llama-server.exe --quick --report sse2-smoke.json --log sse2-server-test.log
-          if ($LASTEXITCODE) { throw 'SSE2 fallback smoke test failed' }
+          if ('${{ inputs.browser_only }}' -ne 'true') {
+            python tools/yoga/smoke.py package/Yoga --report windows-offline-smoke.json
+            if ($LASTEXITCODE) { throw 'Windows smoke test failed' }
+            python tools/yoga/smoke.py package/Yoga --server package/Yoga/runtime/llama-server.exe --quick --report sse2-smoke.json --log sse2-server-test.log
+            if ($LASTEXITCODE) { throw 'SSE2 fallback smoke test failed' }
+          }
       - name: Test browser chat and local reference with external requests blocked
         shell: pwsh
         run: |
@@ -55,4 +63,5 @@ jobs:
             yoga-browser-smoke.png
             browser-initial.json
             yoga-browser-initial.png
+            yoga-reference-smoke.png
           retention-days: 14

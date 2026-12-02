@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -12,6 +13,7 @@ import zipfile
 BASE = pathlib.Path(__file__).resolve().parent
 MODEL = 'qwen2.5-coder-1.5b-instruct-q4_k_m.gguf'
 REV = 'f86cb2c1fa58255f8052cc32aeede1b7482d4361'
+REFERENCE_POLICY = "default-src 'self' file: data: blob:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'"
 ASSETS = [
     (MODEL, f'https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/{REV}/{MODEL}',
      'cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046'),
@@ -59,6 +61,29 @@ def download(asset, cache):
     return target
 
 
+def sanitize_reference(folder):
+    """Keep the reference local even if the destination PC later gets Internet."""
+    scripts = re.compile(r'<script\b[^>]*>[\s\S]*?</script\s*>', re.IGNORECASE)
+    tracking = re.compile(r'googletagmanager\.com|google-analytics\.com|\bgtag\s*\(|GoogleAnalyticsObject|window\.dataLayer', re.IGNORECASE)
+    marker = '<meta http-equiv="Content-Security-Policy" content="' + REFERENCE_POLICY + '">'
+    removed = 0
+    for path in pathlib.Path(folder).rglob('*.html'):
+        text = path.read_text(encoding='utf-8')
+        def strip(match):
+            nonlocal removed
+            if tracking.search(match.group(0)):
+                removed += 1
+                return ''
+            return match.group(0)
+        text = scripts.sub(strip, text)
+        if marker not in text:
+            text, count = re.subn(r'(<head\b[^>]*>)', lambda m: m.group(1) + '\n' + marker, text, count=1, flags=re.IGNORECASE)
+            if not count:
+                raise ValueError('Reference HTML has no head: ' + str(path))
+        path.write_text(text, encoding='utf-8')
+    return removed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--runtime', type=pathlib.Path, required=True, help='Verified static Windows runtime ZIP')
@@ -81,6 +106,7 @@ def main():
     (stage / 'models').mkdir()
     shutil.copyfile(inputs[0], stage / 'models' / MODEL)
     extract(inputs[1], stage / 'reference')
+    removed_tracking_scripts = sanitize_reference(stage / 'reference')
     indices = [p for p in (stage / 'reference').rglob('index.html') if p.parent.name == 'en']
     if len(indices) != 1:
         raise ValueError('Cannot locate English reference index')
@@ -91,7 +117,8 @@ def main():
     shutil.copyfile(inputs[2], stage / 'Qwen-LICENSE.txt')
     rel = str(indices[0].relative_to(stage)).replace('/', '\\')
     (stage / 'C++ Reference.cmd').write_bytes(('@echo off\r\nstart "" "%~dp0' + rel + '"\r\n').encode('ascii'))
-    provenance = {'version': '0.3', 'model_revision': REV, 'runtime': lock,
+    provenance = {'version': '0.4', 'model_revision': REV, 'runtime': lock,
+                  'removed_reference_tracking_scripts': removed_tracking_scripts,
                   'inputs': [{'name': a[0], 'url': a[1], 'sha256': a[2]} for a in ASSETS]}
     (stage / 'BUILD.json').write_text(json.dumps(provenance, indent=2) + '\n', encoding='utf-8')
     manifest = ''.join(f'{sha(p)}  {p.relative_to(stage).as_posix()}\n' for p in sorted(stage.rglob('*')) if p.is_file())
