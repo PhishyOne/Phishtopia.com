@@ -53,4 +53,6 @@ jobs:
             sse2-server-test.log
             browser-smoke.json
             yoga-browser-smoke.png
+            browser-initial.json
+            yoga-browser-initial.png
           retention-days: 14

@@ -27,8 +27,11 @@ const server = spawn(path.join(root, 'runtime', 'yoga-server.exe'), [
   });
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:18082/',{waitUntil:'networkidle'});
-  await page.locator('textarea').first().fill('Reply with ONLY the word READY.');
-  await page.locator('textarea').first().press('Enter');
+  await page.screenshot({path:'yoga-browser-initial.png',fullPage:true});
+  fs.writeFileSync('browser-initial.json',JSON.stringify({body:await page.locator('body').innerText(),errors,blocked},null,2));
+  const input = page.locator('[contenteditable="true"][role="textbox"]').first();
+  await input.fill('Reply with ONLY the word READY.');
+  await input.press('Enter');
   await page.getByText(/^READY[.!]?$/).last().waitFor({timeout:60000});
   await page.screenshot({path:'yoga-browser-smoke.png',fullPage:true});
   const text=await page.locator('body').innerText();
