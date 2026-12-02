@@ -1,4 +1,4 @@
-YOGA 0.2 - OFFLINE C++ ASSISTANT FOR WINDOWS X64
+YOGA 0.3 - OFFLINE C++ ASSISTANT FOR WINDOWS X64
 
 Extract the entire Yoga.zip to a writable folder on the Windows PC.
 Allow about 3 GB free space for both ZIP and extracted files. An SSD is faster than a USB drive.
@@ -21,7 +21,7 @@ and testing it. Use short questions; start a new chat when a conversation gets l
 The context limit is 4096 tokens, including instructions, messages and the answer.
 
 The CPU runtime is built from llama.cpp b12864 with static C/C++ libraries and
-baseline x64 instructions. It requires no Visual C++ runtime installer, GPU,
+automatic CPU selection: AVX2 acceleration where supported, and an SSE2 x64 fallback. It requires no Visual C++ runtime installer, GPU,
 Python or separate application installation. Windows 10/11 x64 is the target.
 Windows ARM, 32-bit Windows and the specific work PC remain untested.
 Managed Windows policies can still prevent permitted programs or loopback URLs.

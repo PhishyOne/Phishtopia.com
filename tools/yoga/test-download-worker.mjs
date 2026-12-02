@@ -7,7 +7,7 @@ const env = { FILES: {
   head: async () => ({size: data.length, httpEtag: '"version-1"', uploaded: new Date('2026-12-02T12:00:00Z')}),
   get: async (_, options) => ({body: options?.range ? data.slice(options.range.offset, options.range.offset + options.range.length) : data})
 }};
-const req = (headers, method = 'GET') => new Request('https://example.com/yoga/Yoga-v0.2.zip', {method, headers});
+const req = (headers, method = 'GET') => new Request('https://example.com/yoga/Yoga-v0.3.zip', {method, headers});
 test('resume ranges and suffixes have exact offsets', () => {
   assert.deepEqual(selectRange('bytes=3-', 10), {offset: 3, length: 7});
   assert.deepEqual(selectRange('bytes=-3', 10), {offset: 7, length: 3});
@@ -37,7 +37,7 @@ test('conditional GET and HEAD preserve validators', async () => {
 });
 test('public entry downloads without authentication', async () => {
   const r = await worker.fetch(new Request('https://example.com/yoga'), env);
-  assert.equal(r.status, 302); assert.equal(r.headers.get('Location'), '/yoga/Yoga-v0.2.zip');
+  assert.equal(r.status, 302); assert.equal(r.headers.get('Location'), '/yoga/Yoga-v0.3.zip');
 });
 test('unknown paths and write requests are rejected', async () => {
   assert.equal((await worker.fetch(new Request('https://example.com/yoga-admin'), env)).status, 404);

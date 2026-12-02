@@ -5,6 +5,7 @@ import hashlib
 import gzip
 import json
 import pathlib
+import os
 import subprocess
 import time
 import urllib.request
@@ -26,9 +27,11 @@ def main():
     ap.add_argument('folder', type=pathlib.Path)
     ap.add_argument('--server', type=pathlib.Path)
     ap.add_argument('--report', type=pathlib.Path, default=pathlib.Path('smoke-report.json'))
+    ap.add_argument('--log', type=pathlib.Path, default=pathlib.Path('yoga-server-test.log'))
+    ap.add_argument('--quick', action='store_true')
     args = ap.parse_args()
     root = args.folder.resolve()
-    server = args.server.resolve() if args.server else root / 'runtime' / 'llama-server.exe'
+    server = args.server.resolve() if args.server else root / 'runtime' / 'yoga-server.exe'
     files = 0
     for line in (root / 'SHA256SUMS.txt').read_text().splitlines():
         digest, name = line.split('  ', 1)
@@ -44,7 +47,7 @@ def main():
            '--ctx-size', '4096', '--parallel', '1', '--n-gpu-layers', '0', '--offline',
            '--ui-config-file', str(root / 'ui-defaults.json'), '--alias', 'Yoga', '--threads', '4']
     report = {'verified_files': files, 'command': cmd, 'answers': []}
-    with pathlib.Path('yoga-server-test.log').open('w') as log:
+    with args.log.open('w') as log:
         proc = subprocess.Popen(cmd, cwd=root, stdout=log, stderr=subprocess.STDOUT)
         start = time.monotonic()
         try:
@@ -74,22 +77,28 @@ def main():
                 'Write a complete C++17 program using std::optional<int> and std::nullopt. Include main with assert tests for both cases. Output only one cpp code block.',
                 'In C++17, is deleting a derived object through a base pointer safe if the base has no virtual destructor? Explain briefly.'
             ]
+            if args.quick:
+                questions = ['Reply with only the word READY.']
             for q in questions:
                 t = time.monotonic()
                 answer = json.loads(request('/v1/chat/completions', {
                     'model': 'Yoga', 'messages': [{'role': 'system', 'content': config['systemMessage']},
                                                   {'role': 'user', 'content': q}],
-                    'max_tokens': 384, 'temperature': 0, 'seed': 42, 'stream': False}))
+                    'max_tokens': 16 if args.quick else 384, 'temperature': 0, 'seed': 42, 'stream': False}))
                 content = answer['choices'][0]['message']['content']
-                assert len(content.strip()) > 30, 'Empty model response'
+                assert len(content.strip()) > (1 if args.quick else 30), 'Empty model response'
                 report['answers'].append({'question': q, 'content': content,
                     'seconds': round(time.monotonic() - t, 3), 'usage': answer.get('usage'), 'timings': answer.get('timings')})
+                args.report.write_text(json.dumps(report, indent=2) + '\n')
             report['status'] = 'passed'
             args.report.write_text(json.dumps(report, indent=2) + '\n')
             print(json.dumps({'status': 'passed', 'verified_files': files,
                               'load_seconds': report['load_seconds'], 'answers': len(report['answers'])}))
         finally:
-            proc.terminate()
+            if os.name == 'nt':
+                subprocess.run(['taskkill', '/PID', str(proc.pid), '/T', '/F'], stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+            else:
+                proc.terminate()
             try:
                 proc.wait(timeout=15)
             except subprocess.TimeoutExpired:
