@@ -18,7 +18,7 @@ https://github.com/PeterFeicht/cppreference-doc/releases/tag/v20250209
 https://en.cppreference.com/w/Cppreference:Copyright
 cppreference.com text is licensed under Creative Commons Attribution-ShareAlike
 3.0 Unported and GNU Free Documentation License 1.2, subject to upstream notices.
-Original pages, attribution and license links are preserved unmodified. This is
+Original reference content, attribution and license links are preserved. Analytics scripts have been removed and a local-only Content Security Policy added for this offline edition. This is
 a redistribution of an offline snapshot, not a claim of ownership or endorsement.
 The snapshot SHA-256 was measured during assembly; upstream does not publish a
 separate digest for that archive. Model hashes are from the upstream LFS metadata.

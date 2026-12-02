@@ -1,4 +1,4 @@
-# Yoga 0.3
+# Yoga 0.4
 
 Portable offline C++ chat/reference assistant for Windows 10/11 x64 and an estimated 8 GB RAM. The release is one ZIP at https://phishtopia.com/yoga with anonymous HTTP range downloads. Actual CPU speed and Windows policy compatibility on the destination PC need a local check.
 
@@ -29,6 +29,8 @@ These are functionality checks. They do not certify answer correctness. A native
 
 ## Download service
 
-Cloudflare Worker `phishtopia-yoga-downloads`, R2 bucket `phishtopia-yoga-downloads`, object `yoga-v0.3/Yoga.zip`. The production Worker is read only and implements GET/HEAD, strong ETags, conditional requests, single byte ranges and If-Range. `/yoga` redirects to the immutable versioned ZIP; no session or login is required. Only `/yoga` and `/yoga/*` are routed to the Worker. The main application is otherwise unchanged.
+Cloudflare Worker `phishtopia-yoga-downloads`, R2 bucket `phishtopia-yoga-downloads`, object `yoga-v0.4/Yoga.zip`. The production Worker is read only and implements GET/HEAD, strong ETags, conditional requests, single byte ranges and If-Range. `/yoga` redirects to the immutable versioned ZIP; no session or login is required. Only `/yoga` and `/yoga/*` are routed to the Worker. The main application is otherwise unchanged.
 
 Rollback: remove those Worker routes to return handling to the existing origin. Retain the versioned ZIP while interrupted clients may still be resuming it. Rotate versions by publishing a new object/path and updating the redirect/checksum; do not replace the bytes at an immutable download path.
+
+The offline reference is sanitized during assembly: Google tracking scripts are removed and each HTML page receives a local-only Content Security Policy. The browser check requires zero attempted external requests.
