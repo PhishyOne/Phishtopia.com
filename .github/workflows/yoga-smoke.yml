@@ -17,10 +17,10 @@ jobs:
       - name: Download and verify complete release
         shell: pwsh
         run: |
-          curl.exe --fail --location --retry 3 --output Yoga.zip https://phishtopia-yoga-downloads.phishy0914.workers.dev/yoga/Yoga-v0.4.zip
+          curl.exe --fail --location --retry 3 --output Yoga.zip https://phishtopia-yoga-downloads.phishy0914.workers.dev/yoga/Yoga-v0.5.zip
           if ($LASTEXITCODE) { throw 'Download failed' }
           $hash = (Get-FileHash -LiteralPath Yoga.zip -Algorithm SHA256).Hash.ToLower()
-          if ($hash -ne '4988eb6ce011276fecdc8fa1fb3f544ce75dc7611677717a415f0ea7a4099e48') { throw 'Release SHA256 mismatch' }
+          if ($hash -ne 'cac582399cc9d20e3acb068adea910c842008832e769e6797dc7047a8bd5b1d1') { throw 'Release SHA256 mismatch' }
           Expand-Archive -LiteralPath Yoga.zip -DestinationPath package
           & ./package/Yoga/'Verify files.ps1'
       - name: Block runtime outbound connections and test Windows executable
