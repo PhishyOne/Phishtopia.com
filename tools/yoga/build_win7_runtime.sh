@@ -30,3 +30,16 @@ x86_64-w64-mingw32-gcc-posix -D_WIN32_WINNT=0x0601 -DWINVER=0x0601 \
 cp "$src/LICENSE" "$out/llama-LICENSE.txt"
 cp "$src/vendor/cpp-httplib/LICENSE" "$out/cpp-httplib-LICENSE.txt"
 python3 tools/yoga/audit_win7_imports.py "$out" > "$out/PE-imports.json"
+
+mkdir -p "$out/notices"
+cp tools/yoga/launcher.c "$out/notices/yoga-launcher.c"
+cp /usr/share/common-licenses/GPL-3 "$out/notices/GPL-3.txt"
+cp /usr/share/common-licenses/LGPL-3 "$out/notices/LGPL-3.txt"
+cp /usr/share/doc/gcc-mingw-w64-base/copyright "$out/notices/gcc-mingw-w64-base-copyright.txt"
+cp /usr/share/doc/mingw-w64-common/copyright "$out/notices/mingw-w64-common-copyright.txt"
+x86_64-w64-mingw32-g++-posix --version > "$out/notices/COMPILER.txt"
+find "$src/vendor" -iname '*license*' -type f | while IFS= read -r file; do
+  rel="${file#"$src/"}"
+  mkdir -p "$out/notices/upstream/$(dirname "$rel")"
+  cp "$file" "$out/notices/upstream/$rel"
+done
