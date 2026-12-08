@@ -2,7 +2,7 @@ name: Yoga Win7 runtime
 on:
   push:
     branches: [yoga/win7-release]
-    paths: ['tools/yoga/**', '.github/workflows/yoga-win7.yml']
+    paths: ['tools/yoga/patch_win7.py', 'tools/yoga/build_win7_runtime.sh', 'tools/yoga/audit_win7_imports.py', 'tools/yoga/launcher.c']
   workflow_dispatch:
 permissions:
   contents: read

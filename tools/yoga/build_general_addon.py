@@ -12,6 +12,7 @@ from build import download, sha
 MODEL = "qwen2.5-1.5b-instruct-q4_k_m.gguf"
 REV = "dd26da4"
 ROOT = "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/" + REV
+LICENSE_URL = "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/LICENSE"
 DIGEST = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
 LAUNCH = r"""@echo off
 setlocal
@@ -55,7 +56,7 @@ def main():
         raise SystemExit("Output already exists; use a new directory.")
     model = download((MODEL, ROOT + "/" + MODEL, DIGEST), a.cache)
     license_path = a.cache / "Qwen-General-LICENSE.txt"
-    subprocess.run(["curl", "--fail", "--location", "--retry", "3", "--max-time", "120", "--output", str(license_path), ROOT + "/LICENSE"], check=True)
+    subprocess.run(["curl", "--fail", "--location", "--retry", "3", "--max-time", "120", "--output", str(license_path), LICENSE_URL], check=True)
     if "Apache License" not in license_path.read_text(encoding="utf-8"):
         raise ValueError("Unexpected upstream license")
     files = {
@@ -63,7 +64,7 @@ def main():
         "general-ui-defaults.json": json.dumps(CONFIG, indent=2).encode(),
         "General Chat README.txt": README.encode(),
         "Qwen-General-LICENSE.txt": license_path.read_bytes(),
-        "General Model Source.json": json.dumps({"model": MODEL, "url": ROOT + "/" + MODEL, "sha256": DIGEST, "license_url": ROOT + "/LICENSE", "license_sha256": sha(license_path)}, indent=2).encode(),
+        "General Model Source.json": json.dumps({"model": MODEL, "url": ROOT + "/" + MODEL, "sha256": DIGEST, "license_url": LICENSE_URL, "license_sha256": sha(license_path)}, indent=2).encode(),
     }
     with zipfile.ZipFile(partial, "w", allowZip64=True) as z:
         z.write(model, "models/" + MODEL, compress_type=zipfile.ZIP_STORED)
