@@ -3,35 +3,58 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'none'; object-src 'none'; frame-src 'none'">
 <title>Yoga Offline Chat</title><style>
 body{font:17px Arial,sans-serif;background:#12202a;color:#eef7ff;margin:0 auto;padding:18px;max-width:850px}
-h1{font-size:26px} textarea{box-sizing:border-box;width:100%;font:17px Arial;padding:10px}
-button{font:17px Arial;padding:10px 18px;margin:8px 8px 8px 0;cursor:pointer}
-.message{white-space:pre-wrap;padding:12px;margin:10px 0;background:#203542;border-radius:6px;word-wrap:break-word}
-.label{font-weight:bold;color:#9cdbed} #status{min-height:24px} #intro{line-height:1.5;color:#c3d1df}
+h1{font-size:26px}textarea{box-sizing:border-box;width:100%;font:17px Arial;padding:10px}
+button,select{font:17px Arial;padding:10px 14px;margin:8px 8px 8px 0}
+button{cursor:pointer}.message{white-space:pre-wrap;padding:12px;margin:10px 0;background:#203542;border-radius:6px;word-wrap:break-word}
+.label{font-weight:bold;color:#9cdbed}#status{min-height:24px}#intro{line-height:1.5;color:#c3d1df}
 </style></head><body><h1>Yoga Offline Chat</h1>
-<p id="intro">Runs on this computer. No account or Internet needed.<br>Small models can make mistakes. Check important answers.</p>
+<p id="intro">General chat and coding in one place. Switch models without losing the conversation.<br>Runs entirely on this computer. Check important answers.</p>
+<label for="model">Reply using</label>
+<select id="model" disabled><option value="General">General chat</option><option value="Coding">Coding</option></select>
 <div id="chat" aria-live="polite"></div>
 <label for="prompt">Your message</label><textarea id="prompt" rows="4"></textarea>
-<button id="send" type="button">Send</button><button id="clear" type="button">New chat</button>
-<div id="status" role="status">Start with a question.</div>
+<button id="send" type="button" disabled>Send</button><button id="clear" type="button">New chat</button>
+<div id="status" role="status">Connecting to Yoga...</div>
 <script>
 (function(){
-var messages=[{role:'system',content:'You are a helpful general-purpose offline assistant. Be clear and concise. Admit uncertainty. Do not claim to browse the Internet, execute code, or read local files.'}];
-var prompt=document.getElementById('prompt'),send=document.getElementById('send'),clear=document.getElementById('clear'),chat=document.getElementById('chat'),status=document.getElementById('status');
+var history=[],prompt=document.getElementById('prompt'),send=document.getElementById('send'),clear=document.getElementById('clear'),chat=document.getElementById('chat'),status=document.getElementById('status'),model=document.getElementById('model');
+var systems={General:'You are a helpful general-purpose offline assistant. Be clear and concise. Admit uncertainty. Do not claim to browse the Internet, execute code, or read local files.',Coding:'You are a helpful offline C++ programming assistant. Prefer portable modern C++. Explain assumptions, include required headers, and admit uncertainty. Do not claim to execute code or read local files.'};
 function add(who,text){var box=document.createElement('div');box.className='message';var label=document.createElement('div');label.className='label';label.appendChild(document.createTextNode(who));box.appendChild(label);box.appendChild(document.createTextNode(text));chat.appendChild(box);return box;}
 function setStatus(text){status.innerHTML='';status.appendChild(document.createTextNode(text));}
+function busy(on){send.disabled=model.disabled=clear.disabled=on;}
+function connect(){
+ var xhr=new XMLHttpRequest();xhr.open('GET','/v1/models',true);
+ xhr.onreadystatechange=function(){if(xhr.readyState!==4)return;
+  if(xhr.status!==200){setStatus('Cannot reach Yoga. Keep its server window open and reload this page.');return;}
+  try{var data=JSON.parse(xhr.responseText),found={},i;
+   for(i=0;i<data.data.length;i++)found[data.data[i].id]=true;
+   if(!found.General||!found.Coding){setStatus('Both model files are needed. Use the complete Yoga package and Start Yoga.cmd.');return;}
+   busy(false);setStatus('Ready. One model loads at a time; switching may take a moment.');
+  }catch(e){setStatus('Could not read the model list. Check the Yoga server window.');}
+ };
+ xhr.send(null);
+}
 send.onclick=function(){
  var text=prompt.value.replace(/^\s+|\s+$/g,'');if(!text||send.disabled)return;
- messages.push({role:'user',content:text});add('You',text);prompt.value='';send.disabled=clear.disabled=true;setStatus('Thinking. Older CPUs may take a minute...');
+ var selected=model.value,previous=history.slice(0),pending=add('You',text),handled=false;
+ history.push({role:'user',content:text});prompt.value='';busy(true);
+ setStatus('Thinking with '+(selected==='Coding'?'Coding':'General chat')+'. Loading a different model can take a moment...');
+ var messages=[{role:'system',content:systems[selected]}].concat(history);
  var xhr=new XMLHttpRequest();xhr.open('POST','/v1/chat/completions',true);xhr.setRequestHeader('Content-Type','application/json');
- xhr.onreadystatechange=function(){if(xhr.readyState!==4)return;send.disabled=clear.disabled=false;
-  if(xhr.status!==200){messages.pop();prompt.value=text;setStatus('Request failed ('+xhr.status+'). Check the Yoga server window, then retry.');return;}
-  try{var data=JSON.parse(xhr.responseText);var answer=data.choices[0].message.content;messages.push({role:'assistant',content:answer});add('Yoga',answer);setStatus('Ready.');prompt.focus();}
-  catch(e){messages.pop();prompt.value=text;setStatus('Could not read the response. Check the server window.');}
+ function fail(message){if(handled)return;handled=true;history=previous;if(pending.parentNode)pending.parentNode.removeChild(pending);prompt.value=text;busy(false);setStatus(message);}
+ xhr.onreadystatechange=function(){if(xhr.readyState!==4||handled)return;
+  if(xhr.status!==200){fail('Request failed ('+xhr.status+'). Check the Yoga server window, then retry.');return;}
+  try{var data=JSON.parse(xhr.responseText),answer=data.choices[0].message.content;
+   if(typeof answer!=='string'||!answer.replace(/\s/g,'')){fail('Yoga returned an empty reply. Please retry.');return;}
+   handled=true;history.push({role:'assistant',content:answer});add('Yoga - '+(selected==='Coding'?'Coding':'General chat'),answer);busy(false);setStatus('Ready.');prompt.focus();
+  }catch(e){fail('Could not read the reply. Check the Yoga server window.');}
  };
- xhr.onerror=function(){send.disabled=clear.disabled=false;setStatus('Cannot reach Yoga. Keep its server window open.');};
- xhr.send(JSON.stringify({messages:messages,stream:false,max_tokens:768,temperature:0.5,cache_prompt:true}));
+ xhr.onerror=function(){fail('Cannot reach Yoga. Keep its server window open.');};
+ xhr.send(JSON.stringify({model:selected,messages:messages,stream:false,max_tokens:512,temperature:selected==='Coding'?0.2:0.5,cache_prompt:true}));
 };
-clear.onclick=function(){messages=messages.slice(0,1);chat.innerHTML='';setStatus('New chat.');prompt.focus();};
+clear.onclick=function(){if(clear.disabled)return;history=[];chat.innerHTML='';setStatus('New chat.');prompt.focus();};
+model.onchange=function(){setStatus('Next reply: '+(model.value==='Coding'?'Coding':'General chat')+'. Your conversation is kept.');};
 prompt.onkeydown=function(e){e=e||window.event;if(e.keyCode===13&&e.ctrlKey){send.onclick();return false;}};
+connect();
 })();
 </script></body></html>

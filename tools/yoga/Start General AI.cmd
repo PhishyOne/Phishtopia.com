@@ -1,4 +1,8 @@
 @echo off
+if exist "%~dp0Start Yoga.cmd" (
+  call "%~dp0Start Yoga.cmd"
+  exit /b
+)
 setlocal
 cd /d "%~dp0"
 if not exist "runtime\yoga-server.exe" goto missing

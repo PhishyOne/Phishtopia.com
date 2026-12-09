@@ -1,0 +1,46 @@
+name: Yoga two-model Windows qualification
+on:
+  push:
+    branches: [yoga/dual-model-v07]
+    paths: [".github/workflows/yoga-dual-model.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: yoga-win7-runtime
+          path: package/Yoga/runtime
+          run-id: 47984903755
+          github-token: ${{ github.token }}
+      - name: Prepare pinned models and shared interface
+        shell: pwsh
+        run: |
+          python tools/yoga/qa/prepare_ci.py package/Yoga cache
+          if ($LASTEXITCODE) { throw 'Staging failed' }
+          npm install --prefix "$env:RUNNER_TEMP/yoga-browser" --no-audit --no-fund playwright@1.58.2
+          if ($LASTEXITCODE) { throw 'Browser dependency failed' }
+      - name: Check UI history and real Windows model routing
+        shell: pwsh
+        env:
+          NODE_PATH: ${{ runner.temp }}/yoga-browser/node_modules
+        run: |
+          node --test tools/yoga/test-dual-ui.mjs
+          if ($LASTEXITCODE) { throw 'UI tests failed' }
+          python tools/yoga/qa/smoke_router.py --stage package/Yoga --output router-launcher.json --browser tools/yoga/qa/browser_dual.cjs
+          if ($LASTEXITCODE) { throw 'Launcher and browser failed' }
+          python tools/yoga/qa/smoke_router.py --stage package/Yoga --exe llama-server.exe --output router-sse2.json
+          if ($LASTEXITCODE) { throw 'SSE2 routing failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yoga-dual-model-evidence
+          path: |
+            router-*.json
+            router-*.log
+          retention-days: 14

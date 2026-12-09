@@ -1,4 +1,8 @@
 @echo off
+if exist "%~dp0Start Yoga.cmd" (
+  call "%~dp0Start Yoga.cmd"
+  exit /b
+)
 setlocal
 cd /d "%~dp0"
 if not exist "models\qwen2.5-coder-1.5b-instruct-q4_k_m.gguf" (
