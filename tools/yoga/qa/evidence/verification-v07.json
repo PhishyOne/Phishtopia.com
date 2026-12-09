@@ -1,0 +1,127 @@
+{
+  "version": "0.7",
+  "native_windows_7": {
+    "environment": "Microsoft Windows PE x64, kernel 6.1.7601 SP1 from official Windows Embedded Standard 7 evaluation media",
+    "cpu": "QEMU qemu64 software emulation, SSE2",
+    "memory_mb": 4096,
+    "native_version_and_router": true,
+    "results": [
+      {
+        "model": "General",
+        "reply": "Hello",
+        "loaded": [
+          "General"
+        ],
+        "seconds": 176.06
+      },
+      {
+        "model": "Coding",
+        "reply": "Hello",
+        "loaded": [
+          "Coding"
+        ],
+        "seconds": 201.7
+      },
+      {
+        "model": "General",
+        "reply": "Hello",
+        "loaded": [
+          "General"
+        ],
+        "seconds": 155.45
+      }
+    ],
+    "pass": true,
+    "limits": "WinPE kernel/runtime test; not a full Windows 7 desktop or destination browser test."
+  },
+  "native_static_ui": {
+    "pass": true,
+    "native_static_ui_sha256": "b44b7f9fcabda85fdc1e3a6c5012d0c0bbf77499d862e1c59265f8fafa29ca8b",
+    "bytes": 5468
+  },
+  "native_launcher": {
+    "pass": true,
+    "reported": "Yoga CPU runtime: x64 SSE2 compatibility; build 12864, commit 2924a0e26",
+    "method": "Observed native guest command prompt, Windows version 6.1.7601"
+  },
+  "current_windows": {
+    "pass": true,
+    "ci_url": "https://github.com/PhishyOne/Phishtopia.com/actions/runs/48239318804",
+    "feature_commit": "8b6fbf5c6b9a7e1ef2962737f2f75b496972c3dc",
+    "real_browser": true,
+    "model_switching_and_single_loaded_model": true,
+    "results": {
+      "router-launcher": {
+        "executable": "yoga-server.exe",
+        "base": "http://127.0.0.1:8080",
+        "results": [
+          {
+            "requested": "General",
+            "reply": "READY",
+            "seconds": 1.61,
+            "loaded": [
+              "General"
+            ]
+          },
+          {
+            "requested": "Coding",
+            "reply": "```\nobj['code']\n```",
+            "seconds": 2.3,
+            "loaded": [
+              "Coding"
+            ]
+          },
+          {
+            "requested": "General",
+            "reply": "CODE",
+            "seconds": 2.7,
+            "loaded": [
+              "General"
+            ]
+          }
+        ],
+        "pass": true
+      },
+      "router-sse2": {
+        "executable": "llama-server.exe",
+        "base": "http://127.0.0.1:8080",
+        "results": [
+          {
+            "requested": "General",
+            "reply": "READY",
+            "seconds": 11.97,
+            "loaded": [
+              "General"
+            ]
+          },
+          {
+            "requested": "Coding",
+            "reply": "```\nobj['code']\n```",
+            "seconds": 21.86,
+            "loaded": [
+              "Coding"
+            ]
+          },
+          {
+            "requested": "General",
+            "reply": "CODE",
+            "seconds": 33.66,
+            "loaded": [
+              "General"
+            ]
+          }
+        ],
+        "pass": true
+      }
+    }
+  },
+  "full_windows_7_desktop_tested": false,
+  "destination_work_pc_tested": false,
+  "native_win7_browser_tested": false,
+  "limits": [
+    "Native Win7 test uses official Microsoft Windows Embedded Standard 7 SP1 evaluation WinPE, kernel 6.1.7601, not a complete installed desktop.",
+    "Native inference checks request one output token per model to bound CPU emulation time; this is a runtime check, not an answer-quality test.",
+    "Current Windows real browser test uses shared chat history and General/Coding/General switches.",
+    "No CPU speed or compatibility claim for the destination PC's specific hardware, installed browser or managed policies."
+  ]
+}

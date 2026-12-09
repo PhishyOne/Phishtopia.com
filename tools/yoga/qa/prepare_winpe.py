@@ -11,36 +11,35 @@ shutil.copyfile(root/"boot-source/bootmgr",boot/"bootmgr")
 wim=tools/"wimlib-imagex"
 (boot/"sources/boot.wim").unlink(missing_ok=True)
 subprocess.run([str(wim),"export",str(root/"boot-source/sources/boot.wim"),"2",str(boot/"sources/boot.wim"),"--boot","--check","--threads=2"],env=env,check=True)
-ini="[LaunchApps]\r\n%SYSTEMROOT%\\system32\\cmd.exe, /c %SYSTEMROOT%\\system32\\yoga-start.cmd\r\n"
-(root/"winpeshl.ini").write_bytes(ini.encode())
 cmd=r"""@echo off
 setlocal EnableDelayedExpansion
-mode COM1: BAUD=115200 PARITY=n DATA=8 STOP=1
-echo YOGA_NATIVE_START >COM1
-ver >>COM1
-echo ARCH=%PROCESSOR_ARCHITECTURE% >>COM1
-echo INITIALIZING_NETWORK >>COM1
+echo YOGA_NATIVE_START
+ver
+echo ARCH=%PROCESSOR_ARCHITECTURE%
+echo INITIALIZING_NETWORK
 wpeinit
-ipconfig >>COM1
+ipconfig
+wpeutil DisableFirewall
 set PAYLOAD=
 for %%D in (C D E F G H I J K L M N) do if exist %%D:\Yoga\runtime\llama-server.exe set PAYLOAD=%%D:\Yoga
 if not defined PAYLOAD (
- echo ERROR_NO_PAYLOAD >>COM1
+ echo ERROR_NO_PAYLOAD
  goto wait
 )
 cd /d "%PAYLOAD%"
-echo PAYLOAD=%PAYLOAD% >>COM1
-echo SSE2_VERSION_BEGIN >>COM1
-runtime\llama-server.exe --version >COM1 2>&1
-echo SSE2_VERSION_EXIT=!ERRORLEVEL! >>COM1
-echo ROUTER_START >>COM1
-start "" /b runtime\llama-server.exe --models-preset models.ini --models-max 1 --host 0.0.0.0 --port 8080 --ctx-size 4096 --parallel 1 --n-gpu-layers 0 --offline --path legacy-ui --threads 2 >COM1 2>&1
+echo PAYLOAD=%PAYLOAD%
+echo SSE2_VERSION_BEGIN
+runtime\llama-server.exe --version
+echo SSE2_VERSION_EXIT=!ERRORLEVEL!
+echo ROUTER_START
+start "" /b runtime\llama-server.exe --models-preset models.ini --models-max 1 --host 0.0.0.0 --port 8080 --ctx-size 4096 --parallel 1 --n-gpu-layers 0 --offline --path legacy-ui --threads 2
 :wait
 ping -n 30 127.0.0.1 >nul
 goto wait
 """
 (root/"yoga-start.cmd").write_bytes(cmd.replace("\n","\r\n").encode())
-commands="add \""+str(root/"winpeshl.ini")+"\" /Windows/System32/winpeshl.ini\nadd \""+str(root/"yoga-start.cmd")+"\" /Windows/System32/yoga-start.cmd\n"
+(root/"winpeshl.ini").write_bytes(b"[LaunchApps]\r\nX:\\Windows\\System32\\cmd.exe, /k X:\\Windows\\System32\\startnet.cmd\r\n")
+commands="add \""+str(root/"winpeshl.ini")+"\" /Windows/System32/winpeshl.ini\nadd \""+str(root/"yoga-start.cmd")+"\" /Windows/System32/startnet.cmd\n"
 subprocess.run([str(wim),"update",str(boot/"sources/boot.wim"),"1","--check","--threads=2"],input=commands.encode(),env=env,check=True)
 geniso=tools/"genisoimage"
 subprocess.run([str(geniso),"-quiet","-iso-level","3","-J","-joliet-long","-udf","-V","YOGAW7PE","-b","boot/etfsboot.com","-no-emul-boot","-boot-load-size","8","-o",str(root/"win7-native-qa.iso"),str(boot)],check=True)
