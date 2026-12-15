@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#102f2e">
+<title>The Importance of Being Certain · For Jay</title>
+<meta name="description" content="A trivial scandal for serious grocers. A short story for Jay.">
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:#2b211d;--wine:#752a35;--paper:#fbf4e2;
+  --gold:#96702d;--rule:#b89958;--leaf:#3f6152;--petal:#a54c51;
+  --yellow:#f4ca57;--engrave:#5b3d20;--shade:#ac733621;
+  --edge:clamp(7px,1.8vw,18px)
+}
+*{box-sizing:border-box}
+body{
+  margin:0;padding:clamp(.8rem,4vw,3.65rem) clamp(.48rem,3vw,3.25rem);
+  background-color:#103532;
+  background-image:linear-gradient(90deg,#051e20a6,#08353119 46%,#08353119 54%,#051e20a6),
+    repeating-linear-gradient(0deg,#090e1915 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,#fff8b908 0 1px,transparent 1px 3px),
+    linear-gradient(#103532df,#103532df),url("data:image/svg+xml,%3Csvg viewBox=%220 0 100 144%22 width=%22100%22 height=%22144%22 xmlns=%22http://www.w3.org/2000/svg%22%3E %3Cdefs%3E %3Cg id=%22sprig%22 fill=%22none%22 stroke=%22%23c9ae68%22 stroke-width=%22.8%22%3E %3Cpath d=%22M0 -72C0 -42 50 -25 50 0S0 42 0 72C0 42 -50 25 -50 0S0 -42 0 -72Z%22/%3E %3Cpath d=%22M0 43C-6 24 -36 13 -30 -5C-27 -13 -18 -12 -18 -5C-18 2 -26 2 -25 -3M0 34C0 18 -17 15 -15 6M0 20Q-2 8 -14 0M0 -45Q-2 -30 -15 -21M-4 -8Q-8 -24 -23 -17Q-14 -19 -4 -8%22 fill=%22none%22/%3E %3Cpath d=%22M0 43C6 24 36 13 30 -5C27 -13 18 -12 18 -5C18 2 26 2 25 -3M0 34C0 18 17 15 15 6M0 20Q2 8 14 0M0 -45Q2 -30 15 -21M4 -8Q8 -24 23 -17Q14 -19 4 -8%22/%3E %3Cpath fill=%22%23c9ae68%22 d=%22M0 -29Q-10 -18 0 2Q10 -18 0 -29ZM0 4Q-8 -10 -15 -10Q-12 0 0 4Q12 0 15 -10Q8 -10 0 4M0 46l-2 6 2 6 2 -6Z%22/%3E %3Ccircle r=%222%22 cy=%22-38%22/%3E%3Ccircle r=%222%22 cx=%2239%22/%3E%3Ccircle r=%222%22 cx=%22-39%22/%3E %3C/g%3E %3C/defs%3E %3Cuse href=%22%23sprig%22 x=%2250%22 y=%2272%22/%3E%3Cuse href=%22%23sprig%22/%3E%3Cuse href=%22%23sprig%22 x=%22100%22/%3E%3Cuse href=%22%23sprig%22 y=%22144%22/%3E%3Cuse href=%22%23sprig%22 x=%22100%22 y=%22144%22/%3E %3C/svg%3E");
+  color:var(--ink);
+  font:clamp(1.12rem,1rem + .56vw,1.375rem)/1.64 "Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
+  font-kerning:normal;-webkit-text-size-adjust:100%
+}
+main{
+  position:relative;max-width:52rem;margin:auto;
+  padding:clamp(1.9rem,6.8vw,3.75rem) clamp(1.24rem,7.2vw,5.5rem) clamp(2.85rem,8vw,5.6rem);
+  isolation:isolate;background-color:var(--paper);
+  background-image:linear-gradient(90deg,var(--shade),transparent 6%,transparent 94%,var(--shade)),
+    repeating-linear-gradient(13deg,transparent 0 6px,#9e702404 6px 7px);
+  box-shadow:inset 0 0 22px var(--shade),0 0 0 1px #cdb07b,0 0 0 4px #0e302b,0 0 0 5px #a38247,0 12px 40px #030c0bbb
+}
+main:before,main:after{
+  content:"";position:absolute;pointer-events:none;inset:var(--edge);
+  border:1px solid var(--rule);z-index:-1
+}
+main:after{inset:calc(var(--edge) + 3px);border-color:var(--rule);opacity:.6}
+.plates{position:absolute}
+.corner{position:absolute;width:clamp(3.45rem,12vw,7.4rem);color:var(--gold);z-index:-1}
+.tl,.tr{top:calc(var(--edge) - 1px)}
+.bl,.br{bottom:calc(var(--edge) - 1px)}
+.tl,.bl{left:calc(var(--edge) - 1px)}
+.tr,.br{right:calc(var(--edge) - 1px)}
+.tr{transform:scaleX(-1)}
+.bl{transform:scaleY(-1)}
+.br{transform:scale(-1)}
+header,footer,.word,.break{text-align:center}
+header{margin:0 0 clamp(1.5rem,4vw,2.5rem)}
+.frontispiece{width:min(77%,22rem);display:block;color:var(--gold);margin:0 auto .58em}
+.dedication,.break{display:flex;align-items:center;justify-content:center;gap:.9em;color:var(--gold)}
+.dedication{
+  font-size:.655em;text-transform:uppercase;letter-spacing:.28em;
+  font-weight:bold;padding-left:.28em;color:var(--leaf)
+}
+.dedication:before,.dedication:after,.break:before,.break:after{
+  content:"";width:16%;max-width:3.3rem;border-top:1px solid var(--rule)
+}
+h1{
+  color:var(--wine);margin:.21em -.025em .24em;font-family:Cormorant,Georgia,serif;
+  font-size:clamp(1.95rem,11.45vw,5.3rem);line-height:.985;font-weight:400;text-wrap:balance
+}
+h1 span{display:block}
+h1 i{font-size:1.03em}
+.subtitle{font-style:italic;margin:0;line-height:1.36;text-wrap:balance;color:var(--leaf);font-size:1.03em}
+p{margin:0 0 .78em;orphans:2;widows:2;text-wrap:pretty;overflow-wrap:break-word}
+.first:first-letter{
+  float:left;font:400 4.3em/.71 Cormorant,Georgia,serif;
+  padding:.045em .06em 0 0;color:var(--wine)
+}
+.word{color:var(--wine);font-size:1.33em;letter-spacing:.045em;margin:.59em auto .67em}
+.break{margin:1.38em 0;line-height:1}
+.break svg{width:1.85em}
+.break:before,.break:after{width:12%;max-width:4.45rem}
+.ending{font-style:italic}
+.ending em{font-style:normal}
+footer{margin:2em auto 0;font-size:.79em;font-style:italic;color:var(--leaf);text-wrap:balance;max-width:90%}
+footer svg{display:block;width:2.8em;margin:0 auto .75em}
+@media(max-width:510px){
+  body{padding-left:2.8vw;padding-right:2.8vw}
+  main{padding-left:6.4vw;padding-right:6.4vw}
+  .subtitle{font-size:.93em}
+}
+@media(prefers-color-scheme:dark){
+  :root{--paper:#24211e;--ink:#f0e4cd;--wine:#efb3a6;--gold:#d0aa63;--rule:#997742;
+    --petal:#bc5859;--leaf:#aec9ac;--shade:#130a0754;--engrave:#72451a}
+}
+@media print{
+  :root{--paper:white;--ink:black;--wine:#541729;--gold:#6c501b;--leaf:#243f33}
+  @page{margin:18mm}
+  body,main{padding:0;background:white;box-shadow:none}
+  .corner,main:before,main:after{display:none}
+  body{font-size:12pt;line-height:1.35}
+  h1{font-size:30pt}
+  header,.break{break-after:avoid}
+  p{margin-bottom:.48em}
+  .ending,footer{break-inside:avoid}
+}
+
+/* Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE. */
+@font-face{font-family:Cormorant;font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff;base64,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) format("woff")}
+@font-face{font-family:Cormorant;font-style:italic;font-weight:400;font-display:swap;src:url(data:font/woff;base64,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) format("woff")}
+</style>
+</head>
+<body>
+<svg class="plates" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <g id="bud" stroke="currentColor" stroke-linejoin="round">
+    <path d="M0 0C-2 -4 -10 -8 -9 -18Q-3 -16 0 -22Q2 -16 9 -18C10 -8 2 -4 0 0Z" fill="var(--petal)"/>
+    <path d="M0 2Q-1 -9 -9 -18M0 2Q1 -9 9 -18M0 -12V-20M0 2Q-11 -1 -13 -12Q-6 -9 0 2Q6 -9 13 -12Q11 -1 0 2" fill="currentColor"/>
+  </g>
+  <g id="leaves" fill="var(--leaf)" stroke="currentColor" stroke-width=".75">
+    <path d="M0 0Q-1 -23 -24 -21Q-16 -5 0 0M0 0Q2 -18 20 -20Q17 -5 0 0"/>
+    <path d="M0 0L-20 -19M0 0L17 -17" fill="none"/>
+  </g>
+  <g id="fillet" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+    <path d="M0 0H108M0 0V108M5 5H72M5 5V72M0 0Q38 0 44 19C48 34 28 41 23 30Q19 20 29 20Q36 21 33 27M0 0Q0 38 19 44C34 48 41 28 30 23"/>
+    <path d="M4 88Q13 71 22 67C35 61 50 66 45 76Q42 81 37 77M88 4Q71 13 67 22C61 35 66 50 76 45Q81 42 77 37M58 4Q55 21 48 28T37 43Q34 56 46 55Q58 54 54 43Q51 36 44 41M4 58Q21 55 28 48L36 41"/>
+    <path d="M13 13L24 24M13 13V6H6V13ZM0 90L5 97L0 104M90 0L97 5L104 0" fill="currentColor"/>
+    <circle cx="0" cy="109" r="2" fill="currentColor"/><circle cx="109" cy="0" r="2" fill="currentColor"/>
+    <use href="#bud" transform="translate(58 55) rotate(134) scale(.86)"/>
+    <use href="#leaves" transform="translate(21 66) rotate(29) scale(.55)"/>
+    <use href="#leaves" transform="translate(66 21) rotate(-119) scale(.55)"/>
+  </g>
+  <g id="wing" stroke="var(--engrave)" stroke-linejoin="round" stroke-width="1.35">
+    <path fill="var(--yellow)" d="M1 -4C12 -13 17 -30 49 -31Q53 -22 46 -14Q48 -8 38 -4Q36 3 25 3C39 8 32 22 26 23Q23 30 15 27Q9 33 4 23L1 10Z"/>
+    <path fill="var(--engrave)" d="M17 -20Q30 -33 49 -31Q52 -24 46 -14Q47 -7 38 -4Q36 2 26 2L20 1Q42 -3 43 -26Q33 -28 17 -20M6 21Q17 26 21 19Q31 18 29 5Q39 12 27 22Q24 29 15 26Q11 32 6 21"/>
+    <path stroke-width=".95" fill="none" d="M1 3Q28 -13 43 -26M3 2Q27 -6 38 -9M1 3Q14 -8 19 -21M1 4Q15 1 27 2M2 6Q15 7 29 7M2 7Q19 11 23 21M3 10L12 24M15 -5Q19 -9 15 -14M31 -16Q34 -13 42 -17"/>
+    <g stroke="none" fill="var(--yellow)"><circle cx="45" cy="-26" r="1.45"/><circle cx="43.5" cy="-20" r="1.1"/><circle cx="39.5" cy="-12" r="1.25"/><circle cx="28" cy="18" r="1.15"/><circle cx="19" cy="24" r="1.1"/></g>
+  </g>
+  <g id="butterfly">
+    <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+    <g stroke="var(--engrave)" fill="var(--engrave)">
+      <ellipse cy="6" rx="2.7" ry="15"/><circle cy="-9" r="3.2"/>
+      <path d="M0 -9Q-2 -23 -10 -28M0 -9Q2 -23 10 -28" fill="none" stroke-width="1.4"/>
+      <circle cx="-10" cy="-28" r="1.5"/><circle cx="10" cy="-28" r="1.5"/>
+    </g>
+  </g>
+  <g id="bough" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+    <path d="M-6 19C-52 40 -78 0 -113 -1C-147 -3 -149 29 -127 29C-112 29 -117 12 -125 17M-50 23C-102 23 -119 -5 -174 12M-58 19Q-79 4 -77 -12M-98 14Q-109 -2 -128 -13M-99 14Q-78 15 -85 28Q-91 37 -97 28M-125 -1Q-151 -1 -165 -11"/>
+    <use href="#bud" transform="translate(-77 -10) rotate(-20) scale(.77)"/><use href="#leaves" transform="translate(-74 7) rotate(-23) scale(.55)"/>
+    <use href="#bud" transform="translate(-127 -12) rotate(-49) scale(.6)"/><use href="#leaves" transform="translate(-147 6) rotate(-90) scale(.63)"/>
+    <path d="M-21 23Q-38 6 -53 12Q-45 23 -21 23M-50 22Q-56 33 -71 33Q-67 26 -50 22M-169 10l-13 2 11 4 5 -4Z" fill="var(--leaf)"/>
+    <circle r="2.2" cx="-110" cy="-17" fill="currentColor"/><circle r="1.7" cx="-156" cy="21" fill="currentColor"/>
+  </g>
+</defs>
+</svg>
+<main>
+<svg class="corner tl" viewBox="-3 -3 116 116" aria-hidden="true"><use href="#fillet"/></svg><svg class="corner tr" viewBox="-3 -3 116 116" aria-hidden="true"><use href="#fillet"/></svg><svg class="corner bl" viewBox="-3 -3 116 116" aria-hidden="true"><use href="#fillet"/></svg><svg class="corner br" viewBox="-3 -3 116 116" aria-hidden="true"><use href="#fillet"/></svg>
+<article>
+<header>
+<svg class="frontispiece" viewBox="-190 -38 380 79" aria-hidden="true">
+<use href="#bough"/><use href="#bough" transform="scale(-1 1)"/><use href="#butterfly"/>
+</svg>
+<div class="dedication">For Jay</div>
+<h1><span>The Importance</span> <span><i>of Being Certain</i></span></h1>
+<p class="subtitle">A Trivial Scandal for Serious Grocers</p>
+</header>
+
+<p class="first">Of the two young gentlemen who were nineteen at the Piggly Wiggly, Michael had been made a manager, and Clayton had been made to understand that the eggs went on top.</p>
+
+<p>This was particularly bitter to Clayton, as it was he who had told Michael about the eggs.</p>
+
+<p>Michael wore a necktie of a lovely mulberry shade, carried three keys upon a little silver ring, and enjoyed the exquisite distinction of being sent for.</p>
+
+<p>Clayton, the bag boy, had by far the more agreeable voice. It was his melancholy privilege to do the sending.</p>
+
+<p>“Michael to the front, please. Michael to the front.”</p>
+
+<p>The pause between the two Michaels was the one liberty Clayton allowed himself. On a dull afternoon he could put a whole revolution into it.</p>
+
+<div class="break" aria-hidden="true"><svg viewBox="-25 -27 50 42"><use href="#bud"/><use href="#leaves" transform="translate(0 9) scale(.88)"/></svg></div>
+
+<p>It was a Saturday in June. The crape myrtles along the highway were in a perfect fever of pink blossom, and a little yellow butterfly, which had come in through the automatic doors with a lady from the First Baptist Church, was paying the most extravagant attentions to a rose on a sack of flour.</p>
+
+<p>At four o’clock Michael went out to lunch. On his way past the registers he asked Clayton to run up to the little glass office and print another copy of next week’s schedule.</p>
+
+<p>“Where do I find it?”</p>
+
+<p>“On the computer. Look in the history. It’s the last thing I had up.”</p>
+
+<p>It was the next to last.</p>
+
+<p>The last was an Internet search consisting of a single word.</p>
+
+<p class="word"><i>hymens</i></p>
+
+<p>Clayton sat down in Michael’s swivel chair. Presently he got up, shut the door, and sat down again, this time as a magistrate.</p>
+
+<p>Michael’s girlfriend, Jennifer, was fifteen. The four years between them had troubled Clayton before, and with very good reason. By the time the chair had made one slow, luxurious turn, he had settled precisely why Michael had looked up the word, what had passed between Michael and Jennifer, and what sort of a fellow Michael had been all along.</p>
+
+<p>Now I shall always maintain that Clayton was a kind-hearted boy. Had he known Jennifer to be in trouble, he would have walked ten miles in the rain to help her.</p>
+
+<p>Being in some doubt on the point, he walked as far as Register Three and told Miss Pearl.</p>
+
+<p>“For God’s sake,” he added, “don’t let it go any further.”</p>
+
+<p>“Certainly not, honey,” said Miss Pearl, and switched off the light above her register.</p>
+
+<p>By half past four the affair had acquired a date and a place. At a quarter to five Mrs. Bell, who had come in at twenty minutes to five for a pound of butter, had known all about it since Easter.</p>
+
+<div class="break" aria-hidden="true"><svg viewBox="-25 -27 50 42"><use href="#bud"/><use href="#leaves" transform="translate(0 9) scale(.88)"/></svg></div>
+
+<p>At five o’clock Jennifer came in for birthday candles. Her little brother was to be six, and had stipulated that the candles must all be blue. To be six with even one pink candle was a thing he simply could not undertake.</p>
+
+<p>Halfway down the first aisle Jennifer became aware that she was being followed by a silence. It was a curious, quick little silence. However suddenly she turned a corner, it was always there a moment before her.</p>
+
+<p>At Register Three Miss Pearl laid a soft, plump hand over hers.</p>
+
+<p>“Honey,” she said, “I hope you know you can talk to me.”</p>
+
+<p>“What about?” said Jennifer.</p>
+
+<p>Miss Pearl glanced about to make quite sure there was nobody within earshot who had not already heard, and told her.</p>
+
+<p>Jennifer had the exact change for the candles. She had counted it out in the car. Nevertheless, for quite a little while she stood pushing a nickel about on the counter with the tip of one finger. If she looked up she was going to cry, and she could see, even through her tears, how delighted they would all be to comfort her.</p>
+
+<p>“Clayton,” she said at last.</p>
+
+<p>He was at the end of the counter, putting a loaf of bread very carefully on top of another loaf of bread.</p>
+
+<p>“Was my name on that computer?”</p>
+
+<p>“No.”</p>
+
+<p>“Did Michael mention me?”</p>
+
+<p>“No.”</p>
+
+<p>“Well, then, how did I get into it?”</p>
+
+<p>Clayton looked up at the little glass office, as though he rather hoped to find the answer printed backwards on the window.</p>
+
+<p>“I put you in,” he said.</p>
+
+<p>It was the first piece of information he had given anybody that afternoon which cost him anything at all.</p>
+
+<p>Michael had come back from lunch in time to hear the last of this conversation. His face was now the exact shade of his necktie. From a little distance the effect was charming.</p>
+
+<p>“Now, wait a goddamn minute,” he said. “If everybody’s so interested, I’ll tell you exactly why I looked that up.”</p>
+
+<p>All down the bright aisles the little wheels of the shopping carts ceased to turn. In the bakery a pink sugar rose stood half in bloom at the end of a silver tube.</p>
+
+<p>“I’d like to hear it,” said Jennifer. “And just this once I’d like to hear it first.”</p>
+
+<p>She took the microphone from its hook.</p>
+
+<p>“Michael to the office, please.”</p>
+
+<p>Michael was standing less than a yard away.</p>
+
+<p>She paused.</p>
+
+<p>Clayton, who was something of a connoisseur, thought it the finest pause he had ever heard.</p>
+
+<p>“Michael to the office.”</p>
+
+<p>She went up the three steps ahead of him, held the door for him, and drew the blind.</p>
+
+<p>For a few moments the good people of the Piggly Wiggly had the pleasure of seeing their own faces in the glass.</p>
+
+<div class="break" aria-hidden="true"><svg viewBox="-25 -27 50 42"><use href="#bud"/><use href="#leaves" transform="translate(0 9) scale(.88)"/></svg></div>
+
+<p>It took Clayton the better part of ten minutes, an empty paper bag, and an extraordinary delicacy of touch to get the little yellow butterfly out into the sunshine.</p>
+
+<p>Only Jennifer, coming down the steps, saw him set it free.</p>
+
+<p>She never told a soul.</p>
+
+<div class="break" aria-hidden="true">· &nbsp; · &nbsp; ·</div>
+
+<div class="ending">
+<p>“But why,” I hear you ask, “<em>did</em> Michael look up that word?”</p>
+
+<p>My dear fellow!</p>
+
+<p>And I was so <em>certain</em> you disapproved of Clayton.</p>
+</div>
+</article>
+<footer>
+<svg viewBox="-55 -35 110 70" aria-hidden="true"><use href="#butterfly"/></svg>
+A work of fiction inspired by a story Jay told.</footer>
+</main>
+</body>
+</html>
