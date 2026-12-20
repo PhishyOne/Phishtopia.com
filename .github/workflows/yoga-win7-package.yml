@@ -1,0 +1,48 @@
+name: Yoga Win7 package verification
+on:
+  push:
+    branches: [yoga/win7-release]
+    paths: [".github/workflows/yoga-win7-package.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: yoga-win7-runtime
+          path: package/Yoga/runtime
+          run-id: 47984903755
+          github-token: ${{ github.token }}
+      - name: Prepare general chat model and legacy UI
+        shell: pwsh
+        run: |
+          python tools/yoga/build_general_addon.py --cache cache --output addon
+          if ($LASTEXITCODE) { throw 'Model build failed' }
+          Expand-Archive addon/Yoga-General-Addon.zip package/Yoga -Force
+          Copy-Item tools/yoga/legacy-ui package/Yoga/legacy-ui -Recurse
+          Copy-Item tools/yoga/'Start General AI.cmd' package/Yoga -Force
+          Copy-Item tools/yoga/'Open Yoga.url' package/Yoga -Force
+      - name: Test both CPU executables with offline general chat
+        shell: pwsh
+        run: |
+          python tools/yoga/smoke_win7.py package/Yoga
+          if ($LASTEXITCODE) { throw 'Runtime smoke failed' }
+      - name: Package friend edition
+        shell: pwsh
+        run: |
+          python tools/yoga/package_friend.py package/Yoga Yoga-Friend-Win7-x64.zip
+          if ($LASTEXITCODE) { throw 'Packaging failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yoga-friend-win7
+          path: |
+            Yoga-Friend-Win7-x64.zip
+            Yoga-Friend-Win7-x64.zip.sha256
+            win7-smoke.json
+            win7-*.log
+          retention-days: 14

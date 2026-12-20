@@ -1,0 +1,18 @@
+[
+  {
+    "kind": "friend",
+    "path": "/yoga/Yoga-Friend-Win7-x64-v0.6.zip",
+    "key": "yoga-v0.6/Yoga-Friend-Win7-x64.zip",
+    "name": "Yoga-Friend-Win7-x64.zip",
+    "bytes": 1138068586,
+    "sha256": "4eac8a356434d3bcc9257a6aa0e6767ddbf1908e44c780d5afd53a49d14c9450"
+  },
+  {
+    "kind": "runtime",
+    "path": "/yoga/Yoga-Win7-Runtime-v0.6.zip",
+    "key": "yoga-v0.6/Yoga-Win7-Runtime.zip",
+    "name": "Yoga-Win7-Runtime.zip",
+    "bytes": 20744565,
+    "sha256": "170cd9f249b06736e768df87df3b19ed7c167fcf46b3b6d88300a0e74c7b51e6"
+  }
+]
