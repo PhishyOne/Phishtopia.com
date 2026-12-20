@@ -432,3 +432,12 @@ body.spencer-page {
         animation-iteration-count: 1 !important;
     }
 }
+
+.spencer-portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 1.4rem auto 0;
+    border-radius: 12px;
+    background: #020712;
+}
